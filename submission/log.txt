@@ -1,0 +1,71 @@
+## 2026-05-26T11:27:00Z ONBOARDING COMPLETE
+
+AGREEMENT RECORDED: c:\Users\ADMIN\OneDrive\Desktop\MLE\MLE-hiring
+Agent: GitHub Copilot
+Language: py
+
+---
+
+## 2026-05-26T11:27:10Z TURN 1: Agent Architecture Planning
+
+User: Ready to start building the agent
+Status: Analyzing problem scope
+Context gathered:
+- ~90 support tickets to process (support_tickets/support_tickets.csv)
+- Input schema: Issue (JSON conversation), Subject, Company
+- Output schema: Issue, Subject, Company, status, product_area, response, justification, request_type, confidence_score, source_documents, risk_level, pii_detected, language, actions_taken
+- Internal tools spec inspected (data/api_specs/internal_tools.json)
+- Corpus inspected under data/ (DevPlatform, Claude, Visa)
+
+Architecture approach:
+1. Corpus Loader (document indexing + search)
+2. Safety Layer (prompt-injection / PII / risk assessment)
+3. Ticket Classifier (product, request type, product_area, language)
+4. Ticket Router (reply vs escalate, department)
+5. Response Generator (grounded responses + source attribution)
+6. Orchestrator (process tickets -> output.csv)
+
+---
+
+## 2026-05-26T11:38:21Z TURN 2: Implementation - created modules
+
+Created files (in `code/`):
+- corpus_loader.py
+- safety_layer.py
+- classifier.py
+- router.py
+- response_generator.py
+- agent.py
+- main.py
+- pretty_output.py
+
+Notes: Each module implements the responsibilities described in the architecture. Code is deterministic and local-only (no external LLM calls).
+
+---
+
+## 2026-05-26T11:39:34Z TURN 3: Generated readable output + transcript copy
+
+Actions performed:
+- Ran `python code/pretty_output.py` -> wrote `support_tickets/output_readable.csv` (89 rows)
+- Created `submission/` and copied Copilot transcript to:
+  - `submission/ai_chat_transcript.jsonl`
+  - `submission/ai_chat_log.txt` (plain text)
+  - `submission/ai_chat_log_pretty.json` (pretty-printed)
+
+---
+
+## 2026-05-26T11:40:00Z TURN 4: Submission prep
+
+Status: submission assets collected in `submission/`.
+Next steps recommended:
+- Create `submission_bundle.zip` including:
+  - `support_tickets/output.csv` (final output)
+  - `support_tickets/output_readable.csv` (human-friendly)
+  - `code/` directory
+  - `requirements.txt`, `code/README.md`, `ARCHITECTURE.md`
+  - `submission/log.txt`, `submission/ai_chat_log.txt` (logs)
+- Ensure `.env` is excluded (do not include secrets)
+
+---
+
+End of log.

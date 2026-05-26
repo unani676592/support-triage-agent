@@ -1,0 +1,8 @@
+[
+    {
+        "note": "This file contains a short, valid JSON summary pointing to the raw Copilot JSONL transcript.",
+        "original_jsonl": "submission/ai_chat_transcript.jsonl",
+        "generated_at": "2026-05-26T11:27:00Z",
+        "help": "Open the referenced JSONL file for the full raw transcript. This summary is intentionally brief to keep uploads small."
+    }
+]
